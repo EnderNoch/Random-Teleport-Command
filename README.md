@@ -1,6 +1,6 @@
 # Random Teleport
 
-A small Fabric mod for Minecraft 26.3 that adds one command, `/rtp`. The player who types it is
+A small Fabric mod for Minecraft 26.4 that adds one command, `/rtp`. The player who types it is
 teleported to a random spot on the surface, 500 to 5000 blocks from the world spawn, so you can
 start somewhere new or get away from a crowded area. Like `/tp` and the F3 + F4 game mode
 switcher, it needs operator rights — or cheats turned on in single player — unless the server
@@ -17,7 +17,7 @@ Tested on a MacBook Air M5 with Minecraft 26.3 and Fabric Loader 0.19.5 on a ser
 
 ## Install
 
-1. Have a Minecraft 26.3 profile or server with [Fabric Loader](https://fabricmc.net/use/) — in
+1. Have a Minecraft 26.4 profile or server with [Fabric Loader](https://fabricmc.net/use/) — in
    the Modrinth App or Prism Launcher, just pick Fabric when creating the profile.
 2. Download the `.jar` from [Releases](https://github.com/EnderNoch/Random-Teleport-Command/releases)
    and put it in the `mods` folder: the profile's for single player and LAN worlds, the
@@ -85,7 +85,7 @@ Not an official Minecraft product. Not approved by or associated with Mojang or 
 
 *[In English above.](#user-content-random-teleport)*
 
-Mały mod Fabric do Minecrafta 26.3, który dodaje jedną komendę, `/rtp`. Gracz, który ją wpisze,
+Mały mod Fabric do Minecrafta 26.4, który dodaje jedną komendę, `/rtp`. Gracz, który ją wpisze,
 zostaje przeniesiony w losowe miejsce na powierzchni, od 500 do 5000 bloków od spawnu świata, żeby
 zacząć gdzieś od nowa albo uciec z zatłoczonej okolicy. Tak jak `/tp` i przełącznik trybu gry
 F3 + F4 wymaga uprawnień operatora (albo włączonych kodów w grze jednoosobowej), chyba że serwer
@@ -100,7 +100,7 @@ Sprawdzony na MacBooku Air M5 z Minecraftem 26.3 i Fabric Loaderem 0.19.5 na ser
 
 ### Instalacja
 
-1. Przygotuj profil albo serwer Minecraft 26.3 z [Fabric Loaderem](https://fabricmc.net/use/): w
+1. Przygotuj profil albo serwer Minecraft 26.4 z [Fabric Loaderem](https://fabricmc.net/use/): w
    Modrinth App albo Prism Launcherze wystarczy wybrać Fabric przy tworzeniu profilu.
 2. Pobierz plik `.jar` z [Releases](https://github.com/EnderNoch/Random-Teleport-Command/releases) i wrzuć
    go do folderu `mods`: profilu przy grze jednoosobowej i światach LAN, serwera przy serwerze.

@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.QuartPos;
@@ -26,7 +27,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.BiomeResolver;
+import net.minecraft.world.level.biome.NoiseBiomeResolver;
 import net.minecraft.world.level.border.WorldBorder;
 import net.minecraft.world.level.levelgen.Heightmap;
 
@@ -46,8 +47,8 @@ public final class RandomTeleport {
 		// Same rights as /tp and the F3 + F4 game mode switcher (operators, or cheats on in single
 		// player), unless server.properties says rtp-all-players=true. Checked every time, so
 		// /rtp allplayers takes effect at once.
-		var gamemaster = Commands.<CommandSourceStack>hasPermission(Commands.LEVEL_GAMEMASTERS);
-		var admin = Commands.<CommandSourceStack>hasPermission(Commands.LEVEL_ADMINS);
+		var gamemaster = Commands.<CommandSourceStack>hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS);
+		var admin = Commands.<CommandSourceStack>hasPermission(CommandPermissionLevels.LEVEL_ADMINS);
 		dispatcher.register(Commands.literal("rtp")
 			.requires(source -> Boolean.TRUE.equals(ServerOption.allPlayers(source.getServer())) || gamemaster.test(source))
 			.executes(c -> teleport(c.getSource()))
@@ -83,7 +84,7 @@ public final class RandomTeleport {
 		if (!(server instanceof DedicatedServer) || ServerOption.allPlayers(server) != null) {
 			return;
 		}
-		if (!Commands.<CommandSourceStack>hasPermission(Commands.LEVEL_ADMINS).test(player.createCommandSourceStack())) {
+		if (!Commands.<CommandSourceStack>hasPermission(CommandPermissionLevels.LEVEL_ADMINS).test(player.createCommandSourceStack())) {
 			return;
 		}
 		player.sendSystemMessage(Component.empty()
@@ -168,7 +169,7 @@ public final class RandomTeleport {
 		private final double centerX;
 		private final double centerZ;
 		private final RandomSource random = RandomSource.createThreadLocalInstance();
-		private final BiomeResolver biomes;
+		private final NoiseBiomeResolver biomes;
 		private final int quartY;
 		private boolean told;
 
@@ -199,8 +200,8 @@ public final class RandomTeleport {
 				// A small border: pull the spot inside instead of skipping it.
 				if (!border.isWithinBounds(x, z, BORDER_MARGIN)) {
 					double half = Math.max(0, border.getSize() / 2 - BORDER_MARGIN);
-					x = Mth.floor(Mth.clamp(x, border.getCenterX() - half, border.getCenterX() + half));
-					z = Mth.floor(Mth.clamp(z, border.getCenterZ() - half, border.getCenterZ() + half));
+					x = Mth.floor(Math.clamp((double) x, border.getCenterX() - half, border.getCenterX() + half));
+					z = Mth.floor(Math.clamp((double) z, border.getCenterZ() - half, border.getCenterZ() + half));
 				}
 				if (isWater(biomes.getNoiseBiome(QuartPos.fromBlock(x), quartY, QuartPos.fromBlock(z)))) {
 					continue;
